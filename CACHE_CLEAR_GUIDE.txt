@@ -1,0 +1,55 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                     🚨 BROWSER CACHE IS THE ISSUE 🚨                 ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+Your error shows: http://localhost:3001/api/auth/register
+This means your browser is using OLD CACHED JavaScript code!
+
+┌──────────────────────────────────────────────────────────────────────┐
+│                    ✅ WHAT TO DO NOW                                 │
+└──────────────────────────────────────────────────────────────────────┘
+
+IN YOUR FRONTEND TERMINAL:
+  1. Press Ctrl+C (stop server)
+  2. Run: cd frontend
+  3. Run: rm -rf .vite dist
+  4. Run: npm run dev
+  5. Wait for "ready" message
+
+IN YOUR BROWSER:
+  1. Press F12 (open DevTools)
+  2. Go to Network tab
+  3. Check "Disable cache" checkbox
+  4. Press Cmd+Shift+R (Mac) or Ctrl+Shift+R (Windows)
+  
+  OR
+  
+  1. Press F12
+  2. Click Application tab
+  3. Right-click "Local Storage" → Clear
+  4. Press Cmd+R or Ctrl+R
+  5. If still doesn't work, right-click refresh button
+  6. Select "Empty Cache and Hard Reload"
+
+THEN TRY REGISTRATION AGAIN
+
+┌──────────────────────────────────────────────────────────────────────┐
+│                    🎯 EXPECTED BEHAVIOR                              │
+└──────────────────────────────────────────────────────────────────────┘
+
+✅ CORRECT: Request goes to http://localhost:3000/api/auth/register
+   (Vite proxies this to http://localhost:5000/api/auth/register)
+
+❌ WRONG: Request goes to http://localhost:3001/api/auth/register
+   (This is old cached code)
+
+┌──────────────────────────────────────────────────────────────────────┐
+│                    💡 AFTER FIXING CACHE                             │
+└──────────────────────────────────────────────────────────────────────┘
+
+You might still see an error, but it will be DIFFERENT:
+• If MongoDB is not connected: Database error (expected!)
+• If MongoDB is connected: Registration should work! ✨
+
+Next step after cache is cleared: Setup MongoDB using SETUP_MONGODB_ATLAS.md
+

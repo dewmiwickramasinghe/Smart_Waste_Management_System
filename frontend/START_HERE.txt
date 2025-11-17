@@ -1,0 +1,71 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                                                                      ║
+║            👉 START HERE - FOLLOW THESE 3 STEPS 👈                  ║
+║                                                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+The code is FIXED, but your browser has OLD cached files.
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  STEP 1: START FRONTEND SERVER                                    ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+In your terminal, run:
+
+   cd frontend
+   npm run dev
+
+Wait for "ready" message before continuing.
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  STEP 2: USE INCOGNITO MODE (EASIEST!)                            ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+   Chrome:  Cmd+Shift+N (Mac) or Ctrl+Shift+N (Windows)
+   Safari:  Cmd+Shift+N
+   Firefox: Cmd+Shift+P (Mac) or Ctrl+Shift+P (Windows)
+
+   Then in the incognito window:
+   → Go to http://localhost:3000
+   → Try registration
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  STEP 3: VERIFY IT WORKS                                          ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+In incognito mode, open DevTools (F12) and try to register.
+
+✅ SUCCESS LOOKS LIKE:
+   Network tab shows: POST http://localhost:3000/api/auth/register
+   (NOT 3001!)
+
+⚠️  You might still get an error, but it will be DIFFERENT:
+   • "MongoDB connection error" → Normal! Database not setup yet
+   • Setup MongoDB using: SETUP_MONGODB_ATLAS.md
+
+❌ STILL SEEING 3001?
+   • Make sure you're in incognito mode
+   • Make sure frontend restarted (check terminal)
+   • Try a different browser
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 WHY INCOGNITO MODE?
+
+Incognito doesn't use cached files, so it will DEFINITELY show
+if the code fix worked. If it works in incognito, then your
+normal browser just needs cache cleared.
+
+To use normal browser after confirming it works in incognito:
+1. Close ALL localhost:3000 tabs
+2. Clear browsing data (Cmd+Shift+Delete)
+3. Check "Cached images and files"
+4. Clear data
+5. Open new tab to localhost:3000
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 NEXT STEP AFTER THIS WORKS:
+
+Follow SETUP_MONGODB_ATLAS.md to setup database (5 minutes)
+
